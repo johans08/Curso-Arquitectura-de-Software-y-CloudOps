@@ -1,38 +1,38 @@
-# Módulo 3: DevOps & Automatización
+# Módulo 3: Fundamentos de DevOps y operación
 
-## Objetivo del módulo
+## Objetivo del Módulo
 
-Automatizar el ciclo de vida del software y de la infraestructura usando contenedores, IaC y pipelines CI/CD.
+Entender como los equipos entregan, operan y mejoran software de forma controlada mediante colaboracion, versionamiento, pipelines, configuración, observabilidad y estrategias de liberación.
 
-## Producto del módulo
+## Producto del Módulo
 
-Proyecto final con infraestructura automatizada, despliegue reproducible, observabilidad y estrategia de release.
+Plan conceptual de operación y entrega para un sistema, con flujo GitHub, checklist de pipeline, estrategia de ambientes, riesgos de despliegue, runbook simple y presentación final.
 
 ## Semanas
 
-|Semana|Bloque|Tema|
+| Semana | Bloque | Tema |
 |---|---|---|
-|Semana 17|Contenedores e Infraestructura como Código|Docker: creación y optimización de contenedores|
-|Semana 18|Contenedores e Infraestructura como Código|Orquestación básica y fundamentos de Kubernetes|
-|Semana 19|Contenedores e Infraestructura como Código|Infraestructura como Código con Terraform|
-|Semana 20|Contenedores e Infraestructura como Código|Gestión de configuraciones y despliegues automáticos|
-|Semana 21|CI/CD y Proyecto Final|Pipelines de CI/CD con GitHub Actions y CodePipeline|
-|Semana 22|CI/CD y Proyecto Final|Estrategias de despliegue: Blue/Green y Canary|
-|Semana 23|CI/CD y Proyecto Final|Preparación del Proyecto Final: Arquitectura Automatizada|
-|Semana 24|CI/CD y Proyecto Final|Presentación de Proyecto y Graduación|
+| Semana 17 | Contenedores e Infraestructura como código | Contenedores: problema que resuelven y límites |
+| Semana 18 | Contenedores e Infraestructura como código | Orquestacion: conceptos básicos y criterios para usar Kubernetes |
+| Semana 19 | Contenedores e Infraestructura como código | Infraestructura como código: versionar decisiones de infraestructura |
+| Semana 20 | Contenedores e Infraestructura como código | Configuracion, secretos y ambientes |
+| Semana 21 | CI/CD y Proyecto Final | Pipelines: validación, revisión y trazabilidad |
+| Semana 22 | CI/CD y Proyecto Final | Estrategias de release: Blue/Green, Canary y rollback |
+| Semana 23 | CI/CD y Proyecto Final | Preparación del proyecto final conceptual |
+| Semana 24 | CI/CD y Proyecto Final | presentación de decisiones y evidencias |
 
 ## Competencias esperadas
 
-Al finalizar este módulo, el estudiante debe poder:
+Al finalizar este Módulo, el estudiante debe poder:
 
-- Explicar decisiones técnicas con lenguaje profesional.
-- Diseñar soluciones con diagramas y documentación clara.
-- Implementar prácticas alineadas con operación real.
-- Justificar trade-offs de costo, seguridad, mantenibilidad y escalabilidad.
-- Subir evidencias completas a GitHub.
+- Explicar qué problema resuelven CI/CD, contenedores e IaC.
+- Diseñar checklists de validación y liberación.
+- Documentar riesgos operativos y acciones de mitigacion.
+- Proponer una estrategia de entrega progresiva.
+- Subir evidencias conceptuales completas a GitHub.
 
-## Evaluación del módulo
+## evaluación del Módulo
 
-- Prácticas semanales.
-- Examen modular.
-- Entregable integrador.
+- Actividades conceptuales semanales.
+- evaluación modular.
+- Entregable integrador conceptual.

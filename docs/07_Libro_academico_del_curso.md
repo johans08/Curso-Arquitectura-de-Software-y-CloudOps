@@ -1,129 +1,116 @@
 # Libro académico del curso
 
-Este documento reúne la intención pedagógica de las 24 semanas. Su objetivo es que el estudiante no dependa únicamente de instrucciones de laboratorio, sino que pueda estudiar el razonamiento detrás de cada decisión técnica.
+Este documento resume la intención pedagógica de las 24 semanas desde un enfoque introductorio. No es un manual de implementación. Su propósito es ayudar al estudiante junior a entender problemas, tomar decisiones razonadas y entregar evidencias conceptuales simples en GitHub.
 
 ## Enfoque global
 
-La certificación se construye alrededor de una progresión: primero se aprende a diseñar software mantenible, luego se aprende a desplegarlo en nube y finalmente se automatiza su ciclo de vida. La aplicación de referencia .NET + SQL Server + Blazor funciona como hilo conductor para que las tecnologías no se estudien aisladas.
+El curso avanza en tres niveles: primero se aprende a pensar en responsabilidades y arquitectura de software, luego se analizan decisiones basicas de nube, y finalmente se documenta como un equipo podría entregar y operar software con prácticas DevOps. Las tecnologías concretas se usan como ejemplos opcionales; el aprendizaje principal está en el razonamiento.
+
+Cada semana responde cuatro preguntas:
+
+- Qué problema ayuda a entender.
+- Por qué importa.
+- Que decisión debe aprender a tomar el estudiante.
+- Qué evidencia conceptual puede entregar.
 
 ## Módulo 1: Arquitectura de Software y Patrones
 
 ### Semana 1: SOLID y Clean Code
 
-La calidad del diseño se mide por la facilidad con la que el sistema puede cambiar. SOLID proporciona criterios para controlar dependencias, separar responsabilidades y evitar que una clase concentre demasiadas razones para cambiar. En una API ASP.NET Core, una mala señal es encontrar controladores que validan, consultan la base de datos, calculan reglas de negocio y formatean respuestas al mismo tiempo.
-
-Clean Code se relaciona con la lectura cotidiana del código. Una función clara, un nombre preciso y un error bien expresado reducen el esfuerzo cognitivo del equipo. La arquitectura no empieza con diagramas grandes; empieza con unidades pequeñas que comunican intención.
+Ayuda a entender por qué el código difícil de leer también es difícil de cambiar. Importa porque los sistemas reales cambian con frecuencia y una mala separación de responsabilidades aumenta el riesgo de errores. El estudiante debe decidir como separar validación, reglas, datos y presentación en un ejemplo simple. Puede entregar un README con pseudocódigo analizado, diagrama Mermaid y reflexión sobre responsabilidades.
 
 ### Semana 2: Patrones de diseño
 
-Los patrones son vocabulario compartido para resolver problemas frecuentes. Factory ayuda cuando la creación de objetos depende de reglas. Builder es útil cuando un objeto se construye por pasos. Adapter traduce una interfaz externa al lenguaje interno del sistema. Decorator agrega comportamiento sin modificar la clase original. Facade simplifica un subsistema complejo.
+Ayuda a entender que los patrones son respuestas a problemas repetidos, no adornos técnicos. Importa porque un patrón bien elegido puede simplificar comunicación y mantenimiento, pero uno innecesario puede complicar el diseño. El estudiante debe decidir si conviene usar Factory, Adapter, Decorator, Facade u otra opción más simple. Puede entregar una comparación corta de casos, diagrama y conclusión.
 
-El riesgo principal es aplicar patrones sin necesidad. Un patrón debe resolver un problema visible: variación, complejidad, integración, extensibilidad o aislamiento. Si el patrón no reduce complejidad, probablemente la aumenta.
+### Semana 3: Monolito, monolito modular y microservicios
 
-### Semana 3: Monolito vs Microservicios
+Ayuda a entender que la arquitectura depende del contexto del negocio, equipo y operación. Importa porque separar servicios antes de tiempo puede aumentar costo y complejidad. El estudiante debe decidir que estilo conviene para una empresa ficticia usando criterios claros. Puede entregar una matriz de decisión, diagrama de la alternativa recomendada y riesgos principales.
 
-El monolito no es sinónimo de mala arquitectura. Un monolito modular puede ser una excelente primera decisión cuando el equipo es pequeño, el dominio aún cambia y no existe automatización madura. Los microservicios ofrecen independencia, pero exigen observabilidad, CI/CD, manejo de fallas distribuidas, seguridad entre servicios y consistencia eventual.
+### Semana 4: Contratos de API
 
-La decisión responsable es diseñar límites de dominio antes de separar procesos. Separar mal un sistema puede producir más acoplamiento, no menos.
-
-### Semana 4: APIs profesionales
-
-Una API es un contrato. La documentación OpenAPI no debe ser un accesorio final; debe reflejar las decisiones del contrato: nombres de recursos, formatos de entrada, respuestas, errores, códigos HTTP, autenticación y versionado.
-
-El consumidor de una API necesita previsibilidad. Si la API devuelve distintos formatos de error, no pagina respuestas grandes o cambia contratos sin versión, se convierte en una fuente de fallos para otros equipos.
+Ayuda a entender que una API es un contrato entre sistemas o equipos. Importa porque un contrato confuso genera errores de integración y mala experiencia para consumidores. El estudiante debe decidir que recursos, entradas, salidas, errores y versiones debería documentar. Puede entregar un contrato conceptual, ejemplos de requests/responses y checklist de claridad.
 
 ### Semana 5: Comunicación asíncrona
 
-La comunicación asíncrona permite desacoplar procesos y mejorar resiliencia. Sin embargo, introduce nuevos problemas: duplicados, orden de mensajes, reintentos, mensajes muertos y consistencia eventual. El Outbox Pattern es una forma práctica de enseñar estos fundamentos usando SQL Server antes de incorporar brokers externos.
+Ayuda a entender que no todo proceso debe ocurrir al mismo tiempo. Importa porque algunas tareas pueden separarse para mejorar resiliencia, aunque aparezcan riesgos como duplicados, reintentos y consistencia eventual. El estudiante debe decidir que parte de un flujo debe ser inmediata y que parte puede ocurrir después. Puede entregar un diagrama de eventos, riesgos y mitigaciones.
 
-La pregunta clave es: ¿qué debe ocurrir dentro de la transacción principal y qué puede ocurrir después?
+### Semana 6: Estrategias de datos
 
-### Semana 6: SQL vs NoSQL
+Ayuda a entender que no todas las bases de datos resuelven el mismo problema. Importa porque elegir almacenamiento solo por moda puede afectar consistencia, costo y mantenimiento. El estudiante debe decidir si un caso necesita datos relacionales, documentos, clave-valor u otra alternativa. Puede entregar un modelo conceptual, criterios de selección y glosario de entidades.
 
-SQL Server es adecuado para transacciones, relaciones, integridad y consultas estructuradas. NoSQL puede ser mejor cuando el acceso es por documento, clave, grafo o cuando el esquema cambia con mucha frecuencia. La decisión debe surgir del patrón de uso, no de la popularidad de la tecnología.
+### Semana 7: Seguridad en el diseño
 
-La persistencia políglota es común en sistemas maduros: se usan diferentes modelos para diferentes necesidades. Aun así, cada base adicional aumenta operación, monitoreo, seguridad y respaldo.
+Ayuda a entender identidad, permisos, tokens y menor privilegio. Importa porque la seguridad no debe agregarse al final como un parche. El estudiante debe decidir que actores existen, que permisos necesitan y que datos deben protegerse. Puede entregar una matriz de roles, checklist de seguridad básica y riesgos de autenticación/autorización.
 
-### Semana 7: OAuth2 y JWT
+### Semana 8: Integración conceptual del Módulo
 
-JWT permite validar identidad y claims sin mantener sesión local en cada request. OAuth2 define cómo un cliente obtiene permisos para acceder a recursos. El diseño seguro exige expiración, firma, audiencia, emisor y claims mínimos.
+Ayuda a unir responsabilidades, contratos, datos, comunicación y seguridad en un mismo caso. Importa porque la arquitectura se evalua por coherencia, no por piezas aisladas. El estudiante debe decidir como documentar una solución conceptual completa. Puede entregar README del caso, diagramas, decisiones, riesgos y una presentación breve.
 
-El error más común es tratar JWT como una sesión mágica o guardar datos sensibles dentro del token. Un token firmado no está necesariamente cifrado.
+## Módulo 2: Fundamentos de Cloud Infrastructure
 
-### Semana 8: Integración backend + frontend
+### Semana 9: Fundamentos de nube y redes virtuales
 
-La integración revela la calidad de las decisiones. Si el frontend necesita conocer detalles internos de la base de datos, la API está mal diseñada. Si la API no documenta errores, la UI no puede reaccionar bien. Si las reglas de negocio se duplican en Blazor y backend, el sistema se vuelve inconsistente.
+Ayuda a entender regiones, zonas, redes públicas y privadas. Importa porque no todo componente debe estar expuesto a Internet. El estudiante debe decidir como separar componentes públicos y privados en una arquitectura simple. Puede entregar un diagrama de red conceptual y checklist de exposición.
 
-Blazor permite mantener el stack .NET y concentrar el aprendizaje en arquitectura, contratos y operación.
+### Semana 10: Opciones de cómputo
 
-## Módulo 2: Cloud Infrastructure & AWS
-
-### Semana 9: Fundamentos de nube y VPC
-
-La nube no es solo servidores de otra persona. Es un modelo operativo donde red, identidad, cómputo, almacenamiento, seguridad y costos se definen como capacidades administrables. La VPC es el límite de red principal para aislar recursos. Diseñar subredes públicas y privadas enseña una regla básica: no todo componente que funciona necesita estar expuesto a Internet.
-
-### Semana 10: EC2 y Auto Scaling
-
-EC2 enseña cómputo de forma explícita: sistema operativo, capacidad, parches, puertos y servicios. Auto Scaling agrega resiliencia porque reemplaza instancias no saludables y ajusta capacidad. El balanceador separa a los usuarios de las instancias específicas.
-
-La lección arquitectónica es evitar dependencia de servidores únicos.
+Ayuda a entender diferencias entre máquinas virtuales, contenedores y funciones serverless. Importa porque cada opción implica distinto nivel de control, operación y costo. El estudiante debe decidir que opción de cómputo conviene para un caso pequeño, variable o de alta demanda. Puede entregar una comparación corta y recomendación justificada.
 
 ### Semana 11: Almacenamiento
 
-S3, EBS y RDS resuelven necesidades diferentes. S3 almacena objetos, EBS provee bloque para instancias y RDS administra almacenamiento de bases de datos. Una estrategia de datos debe considerar retención, clasificación, cifrado, versionado y costo.
+Ayuda a entender almacenamiento de objetos, bloques y datos administrados. Importa porque guardar información también implica retención, protección, recuperación y costo. El estudiante debe decidir donde guardar archivos, datos transaccionales y respaldos. Puede entregar un mapa de datos con criterios de protección.
 
-La nube facilita crear almacenamiento, pero no define por sí sola cuánto tiempo guardar ni cómo proteger la información.
+### Semana 12: Arquitecturas event-driven y serverless
 
-### Semana 12: Serverless
+Ayuda a entender procesos activados por eventos y bajo acoplamiento. Importa porque algunas tareas no necesitan servidores permanentes, pero si límites claros. El estudiante debe decidir si un flujo puede modelarse como evento o si requiere una aplicación tradicional. Puede entregar un diagrama de eventos y ventajas/desventajas.
 
-Lambda y API Gateway permiten construir componentes event-driven con baja operación inicial. Serverless es poderoso cuando el trabajo es stateless, acotado y activado por eventos. No siempre reemplaza a una API tradicional; debe evaluarse por latencia, límites, costo, arranque y complejidad de integración.
+### Semana 13: Bases de datos administradas y disponibilidad
 
-### Semana 13: RDS y alta disponibilidad
-
-RDS reduce trabajo operativo, pero no elimina responsabilidad del arquitecto. Se deben definir backups, ventanas de mantenimiento, cifrado, Multi-AZ, pruebas de restauración, RTO y RPO. Alta disponibilidad es una combinación de servicio administrado, diseño de aplicación y procedimientos operativos.
+Ayuda a entender backups, restauración, RTO, RPO y alta disponibilidad. Importa porque disponibilidad no significa solo "usar un servicio administrado". El estudiante debe decidir que nivel de continuidad necesita un caso y cuanto riesgo acepta. Puede entregar una matriz simple de disponibilidad y plan de recuperación conceptual.
 
 ### Semana 14: Observabilidad
 
-Un sistema que no se puede observar es difícil de operar. CloudWatch permite centralizar métricas y logs; CloudTrail registra actividad de API. La observabilidad debe diseñarse antes del incidente. Cada alerta debe tener dueño, severidad y acción.
+Ayuda a entender logs, métricas, trazas y alertas. Importa porque un sistema sin observabilidad es difícil de diagnosticar. El estudiante debe decidir qué señales observar, cuando alertar y quien responde. Puede entregar un tablero conceptual, lista de alertas y mini runbook.
 
-### Semana 15: Costos e IAM
+### Semana 15: Costos e identidad
 
-IAM es el sistema nervioso de seguridad en AWS. Menor privilegio significa dar solo los permisos necesarios, en el momento necesario y al principal correcto. El costo también es una decisión de arquitectura: cada recurso debe etiquetarse, medirse y justificarse.
+Ayuda a entender que costo y permisos también son decisiones de arquitectura. Importa porque recursos sin control generan gastos y riesgos. El estudiante debe decidir que etiquetas usar, que permisos mínimos asignar y que límites de presupuesto proponer. Puede entregar checklist de costos, matriz de permisos y reflexión de menor privilegio.
 
-### Semana 16: Arquitectura web completa en AWS
+### Semana 16: Caso integrador cloud
 
-El módulo se integra diseñando una solución con red, cómputo, almacenamiento, base de datos, seguridad y monitoreo. El objetivo no es crear recursos, sino demostrar que cada recurso tiene una razón y un plan de operación.
+Ayuda a unir red, cómputo, datos, seguridad, observabilidad y costos. Importa porque una arquitectura cloud debe explicar por qué cada componente existe. El estudiante debe decidir una propuesta cloud conceptual para un caso de negocio. Puede entregar diagrama, decisiones, riesgos, costos aproximados y presentación breve.
 
-## Módulo 3: DevOps & Automatización
+## Módulo 3: Fundamentos de DevOps y operación
 
-### Semana 17: Docker
+### Semana 17: Contenedores
 
-Docker mejora portabilidad y consistencia entre ambientes. El Dockerfile debe separar construcción y ejecución, minimizar capas, evitar secretos y permitir configuración externa. Una imagen debe ser un artefacto confiable, no una copia improvisada de la máquina del desarrollador.
+Ayuda a entender el problema de "funciona en mi máquina". Importa porque la consistencia entre ambientes reduce errores, aunque los contenedores no eliminan todas las responsabilidades. El estudiante debe decidir cuando un contenedor aporta valor y cuando basta una guía de ejecución. Puede entregar comparación, checklist y diagrama de flujo de empaquetado.
 
-### Semana 18: Kubernetes
+### Semana 18: Orquestacion
 
-Kubernetes declara el estado deseado de aplicaciones contenerizadas. Deployment, Service, ConfigMap, Secret e Ingress son piezas básicas para operar cargas. La complejidad se justifica cuando existe necesidad de escalamiento, resiliencia, estandarización y despliegues controlados.
+Ayuda a entender por qué existen plataformas como Kubernetes. Importa porque la orquestación resuelve escalamiento y resiliencia, pero agrega complejidad. El estudiante debe decidir si un caso justifica orquestación o si una opción más simple sería suficiente. Puede entregar matriz de decisión y riesgos operativos.
 
-### Semana 19: Terraform
+### Semana 19: Infraestructura como código
 
-Terraform permite versionar infraestructura. El cambio de infraestructura pasa por revisión, plan y aplicación. El estado debe protegerse porque representa el vínculo entre código y recursos reales.
+Ayuda a entender que la infraestructura también puede versionarse y revisarse. Importa porque los cambios manuales son difíciles de auditar y repetir. El estudiante debe decidir que recursos conviene declarar como código y que controles de revisión necesita. Puede entregar un ADR corto, flujo de revisión y checklist de estado.
 
-### Semana 20: Configuración y despliegues
+### Semana 20: Configuracion, secretos y ambientes
 
-Un mismo binario debe poder moverse entre ambientes cambiando configuración, no código. Los secretos deben administrarse en mecanismos seguros. La configuración mal gestionada produce errores difíciles de diagnosticar y riesgos de seguridad.
+Ayuda a entender la diferencia entre código, configuración y secreto. Importa porque mezclar secretos con código genera riesgos de seguridad y despliegue. El estudiante debe decidir que valores cambian por ambiente y como proteger información sensible. Puede entregar matriz de configuración y checklist de secretos.
 
-### Semana 21: CI/CD
+### Semana 21: Pipelines CI/CD
 
-CI/CD convierte la disciplina del equipo en automatización. Cada commit debe poder compilarse y validarse. Cada despliegue debe ser repetible. Los pipelines también requieren seguridad: secretos protegidos, permisos mínimos y revisión de cambios.
+Ayuda a entender validación automatizada, revisión y trazabilidad. Importa porque un equipo necesita confianza antes de liberar cambios. El estudiante debe decidir que pasos mínimos debería tener un pipeline: revisar, probar, construir, aprobar y publicar evidencia. Puede entregar diagrama de pipeline conceptual y criterios de éxito.
 
-### Semana 22: Blue/Green y Canary
+### Semana 22: Estrategias de release
 
-Las estrategias de despliegue reducen riesgo. Blue/Green permite cambiar tráfico entre ambientes. Canary libera gradualmente a un porcentaje de usuarios. Ambas requieren métricas confiables y rollback.
+Ayuda a entender Blue/Green, Canary y rollback como formas de reducir riesgo. Importa porque liberar cambios no debería ser una apuesta sin plan de retorno. El estudiante debe decidir que estrategia conviene según usuarios, criticidad y capacidad de observación. Puede entregar comparación corta y plan de rollback conceptual.
 
-### Semana 23: Preparación final
+### Semana 23: Preparación del proyecto final
 
-El proyecto final debe demostrar diseño, ejecución y operación. ADR, diagramas, runbook y pipeline son tan importantes como el código, porque muestran madurez profesional.
+Ayuda a ordenar evidencias antes de la presentación. Importa porque comunicar arquitectura requiere coherencia entre problema, decisiones, diagramas y riesgos. El estudiante debe decidir que evidencias demuestran mejor su razonamiento. Puede entregar índice del proyecto, checklist de faltantes y versión preliminar de la presentación.
 
-### Semana 24: Presentación y graduación
+### Semana 24: presentación final
 
-La presentación final evalúa la capacidad de comunicar arquitectura. Un profesional no solo implementa: explica decisiones, reconoce riesgos, defiende trade-offs y propone mejoras.
+Ayuda a practicar comunicación técnica. Importa porque un buen profesional no solo propone soluciones: explica decisiones, reconoce límites y responde preguntas. El estudiante debe decidir como contar su caso en pocos minutos, con evidencias claras y honestas. Puede entregar presentación breve, repositorio ordenado y reflexión final.

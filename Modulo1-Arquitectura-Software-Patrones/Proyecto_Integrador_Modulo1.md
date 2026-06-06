@@ -2,54 +2,62 @@
 
 ## Nombre
 
-Sistema de Gestión de Órdenes con Arquitectura .NET y SQL Server
+Caso de estudio documentado de un sistema de órdenes
 
 ## Objetivo
 
-Construir una solución funcional que demuestre principios SOLID, patrones de diseño, documentación de APIs, persistencia SQL Server, comunicación asíncrona básica mediante Outbox, seguridad JWT e integración con frontend Blazor.
+Diseñar y documentar una solución conceptual para un sistema de órdenes. El entregable debe demostrar comprensión de responsabilidades, patrones aplicables, contratos, datos, riesgos y decisiones arquitectónicas, sin exigir la construcción de una aplicación funcional.
 
-## Alcance mínimo
+## Alcance conceptual mínimo
 
-- API REST ASP.NET Core.
-- Frontend Blazor.
-- Base de datos SQL Server.
-- Entidades: Product, Customer, Order, OrderItem, OutboxMessage.
-- Swagger/OpenAPI documentado.
-- Login simulado con JWT.
-- Roles mínimos: Admin y Student/User.
-- Patrón Outbox para eventos de orden creada.
+- Descripción clara del problema y usuarios principales.
+- Diagrama de contexto.
+- Diagrama de componentes.
+- Matriz de decisión entre monolito, monolito modular y microservicios.
+- Explicacion de patrones aplicables y casos donde no conviene aplicarlos.
+- Propuesta de modelo de datos conceptual.
+- Riesgos y mitigaciones.
+- Checklist de seguridad básica.
 
 ## Entregables
 
 ```text
 README.md
-src/
-database/
 diagrams/
+decisiones/
 evidencias/
+presentación/
 ```
 
-## Diagrama esperado
+## Diagrama sugerido
 
 ```mermaid
 flowchart LR
-    User[Usuario] --> Blazor[Blazor Web]
-    Blazor --> API[ASP.NET Core API]
-    API --> Services[Application Services]
-    Services --> Domain[Domain Model]
-    Services --> EF[EF Core]
-    EF --> SQL[(SQL Server)]
-    SQL --> Outbox[(OutboxMessages)]
-    Worker[Background Worker] --> Outbox
+    Cliente[Cliente] --> Sistema[Sistema de órdenes]
+    Operador[Operador interno] --> Sistema
+    Sistema --> Catálogo[Catálogo]
+    Sistema --> órdenes[Gestión de órdenes]
+    Sistema --> Pagos[Pagos o confirmacion]
+    Sistema --> Notificaciones[Notificaciones]
+    Sistema --> Datos[(Datos conceptuales)]
 ```
+
+## Evidencia esperada
+
+El repositorio del estudiante debe permitir que otra persona entienda:
+
+- Qué problema se quiere resolver.
+- Que límites tendria el sistema.
+- Qué alternativa arquitectónica se recomienda.
+- Que riesgos existen y como se podrian mitigar.
+- Que decisiones se tomaron y por qué.
 
 ## Rúbrica
 
 | Criterio | Ponderación |
 |---|---:|
-| Arquitectura y separación de responsabilidades | 25% |
-| API y documentación OpenAPI | 20% |
-| Persistencia SQL Server y modelo de datos | 20% |
-| Seguridad JWT y autorización | 15% |
-| Frontend Blazor e integración | 10% |
-| Documentación y evidencias | 10% |
+| Claridad del problema | 15% |
+| Diagramas | 25% |
+| Decisiones arquitectónicas | 25% |
+| Riesgos y trade-offs | 20% |
+| Documentacion y presentación | 15% |

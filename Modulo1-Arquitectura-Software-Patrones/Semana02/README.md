@@ -1,10 +1,10 @@
-# Semana 2: Patrones de diseño esenciales: Creacionales y Estructurales
+# Semana 2: Patrones de diseño esenciales
 
-**Módulo:** 1  
-**Bloque:** Diseño de Componentes y Limpieza de Código  
-**Duración sincrónica:** 1h30  
-**Carga total sugerida:** 7.5 horas semanales  
-**Producto de la semana:** evidencia técnica en GitHub.
+**Módulo:** 1
+**Bloque:** Diseño de Componentes y Limpieza de Código
+**Duración sincrónica:** 1h30
+**Carga total sugerida:** 7.5 horas semanales
+**Producto de la semana:** evidencia conceptual en GitHub.
 
 ---
 
@@ -12,138 +12,116 @@
 
 Al finalizar la semana, el estudiante será capaz de:
 
-- Reconocer patrones creacionales y estructurales comunes.
-- Implementar Factory, Builder, Adapter, Decorator y Facade en .NET.
-- Evitar sobreingeniería al aplicar patrones.
+- Identificar patrones de diseño en casos cotidianos o pseudocódigo.
+- Explicar cuando un patrón ayuda y cuando agrega complejidad innecesaria.
+- Comparar una solución simple contra una solución con patrón.
 
 ---
 
 ## 2. Contexto profesional
 
+Los patrones de diseño son nombres compartidos para problemas comunes. Ayudan a conversar con otros desarrolladores, pero no son una lista de recetas obligatorias. Un patrón debe resolver una necesidad visible: crear objetos de varias formas, adaptar una interfaz externa, agregar comportamiento sin tocar una clase o simplificar un proceso complejo.
 
-Un patrón de diseño es una solución reutilizable a un problema recurrente de diseño. No debe aplicarse por obligación, sino cuando el problema realmente existe. En sistemas empresariales, los patrones ayudan a aislar variaciones: creación de objetos, integración con servicios externos, enriquecimiento de comportamiento o simplificación de subsistemas.
-
-Los patrones creacionales controlan cómo se construyen objetos complejos o variables. Los patrones estructurales organizan relaciones entre objetos para reducir acoplamiento. En .NET, muchos patrones aparecen dentro del framework: la inyección de dependencias actúa como mecanismo de composición, los middleware se comportan como cadena/decoradores, y los HttpClient typed clients funcionan como adaptadores hacia servicios externos.
-
+Para nivel junior, la meta es reconocer el problema antes que memorizar la implementación. Si una solución simple comunica mejor la idea, puede ser la mejor decisión.
 
 ---
 
 ## 3. Conceptos clave
 
-- **Factory Method**
+- **Factory**
 - **Builder**
 - **Adapter**
 - **Decorator**
 - **Facade**
-- **Composición sobre herencia**
+- **Sobreingenieria**
 
 ---
 
 ## 4. Mapa visual del tema
 
 ```mermaid
-classDiagram
-    class INotificationSender { <<interface>> Send(message) }
-    class EmailSender { Send(message) }
-    class LoggingNotificationDecorator { Send(message) }
-    INotificationSender <|.. EmailSender
-    INotificationSender <|.. LoggingNotificationDecorator
-    LoggingNotificationDecorator --> INotificationSender : envuelve
-
+flowchart TD
+    Problema[Problema de diseño]
+    Problema --> Simple[solución simple]
+    Problema --> Patron[solución con patrón]
+    Simple --> Comparar[Comparar claridad y costo]
+    Patron --> Comparar
+    Comparar --> decisión[decisión documentada]
 ```
 
 ---
 
-## 5. Explicación detallada
+## 5. Actividad guiada
 
-### 5.1 Problema que resuelve el tema
+Identificar patrones de diseño en casos cotidianos o pseudocódigo, explicando cuando si y cuando no aplicarlos.
 
-En un entorno profesional, el valor de este tema aparece cuando el sistema necesita crecer sin perder control. El crecimiento puede ser técnico, como más tráfico, más módulos o más integraciones; o puede ser organizacional, como más personas modificando el código al mismo tiempo. Sin criterios de arquitectura, cada cambio aumenta el riesgo de romper funcionalidades existentes.
+Casos sugeridos:
 
-### 5.2 Decisión arquitectónica principal
+- Un sistema debe elegir entre envio por correo, SMS o notificacion interna.
+- Una pantalla necesita mostrar datos de un proveedor externo con otro formato.
+- Un proceso complejo necesita una fachada para ocultar varios pasos.
+- Un objeto requiere muchas opciones, pero solo algunas son obligatorias.
 
-La decisión central de esta semana consiste en identificar qué parte del sistema debe permanecer simple y qué parte necesita una estructura más formal. Una solución profesional no es la que usa más herramientas, sino la que reduce incertidumbre, facilita mantenimiento y permite operar el sistema con seguridad.
+Para cada caso, el estudiante debe indicar:
 
-### 5.3 Señales de una mala implementación
-
-- El código funciona, pero nadie puede explicar por qué está organizado de esa forma.
-- Las responsabilidades están mezcladas entre interfaz, lógica, datos y seguridad.
-- Los errores se ocultan o se manejan con respuestas genéricas.
-- No existe documentación para ejecutar, probar o revisar la solución.
-- La solución depende de pasos manuales que no están escritos.
-
-### 5.4 Buenas prácticas esperadas
-
-- Documentar las decisiones en el README.
-- Mantener nombres claros y consistentes.
-- Evitar secretos en código fuente.
-- Usar Git con commits pequeños y descriptivos.
-- Separar configuración por ambiente.
-- Probar al menos el flujo principal.
+- Patron posible.
+- Problema que resolveria.
+- Alternativa más simple.
+- Riesgo de usar el patrón sin necesidad.
 
 ---
 
-## 6. Práctica técnica sugerida
-
-Implementar un servicio de notificaciones con Factory para elegir canal, Decorator para logging y Adapter para simular proveedor externo.
-
-### Evidencia mínima de práctica
+## 6. Evidencia mínima
 
 El estudiante debe incluir en su repositorio:
 
 ```text
 /semana-02
-├── README.md
-├── src/
-├── diagrams/
-└── evidencias/
+|-- README.md
+|-- diagrams/
+`-- evidencias/
 ```
 
-El README de la práctica debe explicar:
+El README debe contener:
 
-- Qué problema se resolvió.
-- Cómo se diseñó la solución.
-- Qué decisiones se tomaron.
-- Cómo se ejecuta.
-- Qué se aprendió.
+- Dos o tres casos analizados.
+- Diagrama Mermaid de al menos un caso.
+- Comparacion entre solución simple y solución con patrón.
+- decisión final sobre cuando aplicar el patrón.
 
 ---
 
-## 7. Tarea semanal desde cero
-
-Diseñar un módulo de pagos simulado aplicando al menos dos patrones. Documentar qué problema resuelve cada patrón y por qué no se eligió una solución más simple.
-
-### Criterios de aceptación
+## 7. Criterios de aceptación
 
 - Repositorio en GitHub con historial de commits.
-- README técnico con diagrama Mermaid o imagen exportada.
-- Código o documento ejecutable/revisable según la naturaleza de la semana.
-- Evidencia de pruebas, ejecución, diseño o análisis.
-- Enlace compartido en Classroom mientras se habilita el sistema propio.
+- Explicaciones en español claro y nivel junior.
+- No se exige implementar Factory, Builder, Adapter, Decorator ni Facade en un lenguaje especifico.
+- Cada patrón se conecta con un problema real o ficticio.
+- Se explica al menos un caso donde conviene no usar un patrón.
 
 ---
 
 ## 8. Preguntas de repaso
 
-1. ¿Qué problema real resuelve el tema de esta semana?
-2. ¿Qué riesgo aparece si se aplica incorrectamente?
-3. ¿Qué alternativa más simple existe?
-4. ¿Qué indicador usaría para saber si la solución funciona bien?
-5. ¿Cómo explicaría esta decisión a un líder técnico o arquitecto?
+1. Qué problema debe existir antes de aplicar un patrón?
+2. Como detectar que una solución esta sobreingenierizada?
+3. Qué diferencia hay entre Adapter y Facade?
+4. por qué un patrón puede mejorar la comunicación del equipo?
+5. Qué patrón aplicarias a un caso de notificaciones y por qué?
 
 ---
 
 ## 9. Recursos adicionales
 
-- https://learn.microsoft.com/dotnet/standard/design-guidelines/
-- https://refactoring.guru/design-patterns/csharp
+- https://refactoring.guru/design-patterns
+- https://sourcemaking.com/design_patterns
 
 ---
 
 ## 10. Checklist de cierre
 
-- [ ] Leí la teoría y entendí el mapa visual.
-- [ ] Realicé la práctica o análisis sugerido.
-- [ ] Documenté decisiones técnicas.
-- [ ] Subí el trabajo a GitHub.
-- [ ] Compartí el enlace en Classroom.
+- [ ] Analicé casos cotidianos o pseudocódigo.
+- [ ] Compare solución simple contra solución con patrón.
+- [ ] Documente cuando usar y cuando evitar cada patrón.
+- [ ] Agregue un diagrama simple.
+- [ ] Subí la evidencia conceptual a GitHub.

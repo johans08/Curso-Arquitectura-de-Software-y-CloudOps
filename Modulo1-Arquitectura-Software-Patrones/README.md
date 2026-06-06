@@ -1,38 +1,38 @@
 # Módulo 1: Arquitectura de Software y Patrones
 
-## Objetivo del módulo
+## Objetivo del Módulo
 
-Diseñar sistemas robustos y escalables utilizando estándares modernos de ingeniería, con énfasis en .NET, SQL Server y Blazor.
+Entender los fundamentos de diseño de software, separación de responsabilidades, patrones de diseño y estilos arquitectonicos mediante análisis de casos, diagramas y decisiones documentadas.
 
-## Producto del módulo
+## Producto del Módulo
 
-Sistema de gestión de órdenes con API, frontend Blazor, SQL Server, seguridad JWT y patrón Outbox.
+Caso de estudio documentado de un sistema de órdenes, con diagramas, decisiones arquitectónicas, riesgos y alternativas.
 
 ## Semanas
 
-|Semana|Bloque|Tema|
+| Semana | Bloque | Tema |
 |---|---|---|
-|Semana 1|Diseño de Componentes y Limpieza de Código|Principios SOLID y Clean Code aplicado a entornos web|
-|Semana 2|Diseño de Componentes y Limpieza de Código|Patrones de diseño esenciales: Creacionales y Estructurales|
-|Semana 3|Diseño de Componentes y Limpieza de Código|Arquitectura Monolítica vs Microservicios: Estrategias de decisión|
-|Semana 4|Diseño de Componentes y Limpieza de Código|Diseño y documentación de APIs profesionales con Swagger/OpenAPI|
-|Semana 5|Comunicación y Seguridad del Sistema|Comunicación asíncrona y patrones de mensajería|
-|Semana 6|Comunicación y Seguridad del Sistema|Estrategias de Bases de Datos: SQL vs NoSQL y consistencia de datos|
-|Semana 7|Comunicación y Seguridad del Sistema|Seguridad en el diseño: OAuth2 y JWT|
-|Semana 8|Comunicación y Seguridad del Sistema|Laboratorio integrador: backend con frontend moderno en .NET|
+| Semana 1 | Diseño de Componentes y Limpieza de Código | Principios SOLID y Clean Code aplicado a casos simples |
+| Semana 2 | Diseño de Componentes y Limpieza de Código | Patrones de diseño esenciales: cuando usarlos y cuando evitarlos |
+| Semana 3 | Diseño de Componentes y Limpieza de Código | Monolito, monolito modular y microservicios: matriz de decisión |
+| Semana 4 | Diseño de Componentes y Limpieza de Código | Contratos de API y documentacion con OpenAPI como ejemplo |
+| Semana 5 | Comunicación y Seguridad del Sistema | Comunicación asíncrona y riesgos de consistencia |
+| Semana 6 | Comunicación y Seguridad del Sistema | Estrategias de datos: SQL, NoSQL y modelo conceptual |
+| Semana 7 | Comunicación y Seguridad del Sistema | Seguridad en el diseño: identidad, permisos y tokens |
+| Semana 8 | Comunicación y Seguridad del Sistema | Integración conceptual del caso de órdenes |
 
 ## Competencias esperadas
 
-Al finalizar este módulo, el estudiante debe poder:
+Al finalizar este Módulo, el estudiante debe poder:
 
-- Explicar decisiones técnicas con lenguaje profesional.
-- Diseñar soluciones con diagramas y documentación clara.
-- Implementar prácticas alineadas con operación real.
-- Justificar trade-offs de costo, seguridad, mantenibilidad y escalabilidad.
-- Subir evidencias completas a GitHub.
+- Explicar un problema de software con lenguaje claro.
+- Dibujar diagramas simples para comunicar contexto y componentes.
+- Comparar alternativas usando criterios técnicos básicos.
+- Justificar trade-offs de mantenibilidad, seguridad, costo y escalabilidad.
+- Subir evidencias conceptuales completas a GitHub.
 
-## Evaluación del módulo
+## evaluación del Módulo
 
-- Prácticas semanales.
-- Examen modular.
-- Entregable integrador.
+- Actividades conceptuales semanales.
+- evaluación modular.
+- Entregable integrador conceptual.

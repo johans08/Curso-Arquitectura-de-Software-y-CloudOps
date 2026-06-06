@@ -1,10 +1,10 @@
-# Semana 1: Principios SOLID y Clean Code aplicado a entornos web
+# Semana 1: Principios SOLID y Clean Code aplicado a casos simples
 
-**Módulo:** 1  
-**Bloque:** Diseño de Componentes y Limpieza de Código  
-**Duración sincrónica:** 1h30  
-**Carga total sugerida:** 7.5 horas semanales  
-**Producto de la semana:** evidencia técnica en GitHub.
+**Módulo:** 1
+**Bloque:** Diseño de Componentes y Limpieza de Código
+**Duración sincrónica:** 1h30
+**Carga total sugerida:** 7.5 horas semanales
+**Producto de la semana:** evidencia conceptual en GitHub.
 
 ---
 
@@ -12,31 +12,27 @@
 
 Al finalizar la semana, el estudiante será capaz de:
 
-- Aplicar SRP, OCP, LSP, ISP y DIP en componentes web.
-- Diferenciar código que funciona de código mantenible.
-- Refactorizar servicios .NET con responsabilidades claras.
+- Reconocer responsabilidades mezcladas en código o pseudocódigo.
+- Explicar los principios SOLID con ejemplos sencillos.
+- Proponer una separación conceptual de responsabilidades sin tener que programar una solución completa.
 
 ---
 
 ## 2. Contexto profesional
 
+SOLID ayuda a responder una pregunta básica: "si esto cambia, qué otras partes se rompen?". Para un estudiante junior, lo importante no es memorizar siglas, sino aprender a mirar un ejemplo simple y detectar cuándo una función, clase o módulo hace demasiadas cosas.
 
-SOLID no es una lista decorativa de principios; es una herramienta para controlar el costo de cambio. En aplicaciones web, el cambio aparece en reglas de negocio, validaciones, contratos de API, persistencia y seguridad. Cuando un controlador contiene consultas SQL, validación, autorización, reglas de negocio y formateo de respuesta, el sistema queda acoplado a demasiados motivos de cambio.
-
-Clean Code complementa SOLID porque se concentra en la legibilidad diaria: nombres claros, funciones pequeñas, errores explícitos y ausencia de duplicación accidental. Una clase limpia permite que otro desarrollador entienda el propósito sin reconstruir mentalmente toda la aplicación.
-
-En .NET, SOLID se expresa de forma práctica mediante interfaces, servicios de aplicación, repositorios, DTOs, validadores y el contenedor de inyección de dependencias. El objetivo no es crear muchas capas por moda, sino separar decisiones que cambian a distinta velocidad.
-
+Clean Code complementa esa mirada. Nombres claros, pasos pequenos y responsabilidades visibles facilitan que otra persona entienda una solución. La arquitectura empieza con decisiones pequenas: separar validación, reglas, datos, mensajes y presentación.
 
 ---
 
 ## 3. Conceptos clave
 
 - **Responsabilidad única**
+- **Acoplamiento**
 - **Dependencia explícita**
-- **Inyección de dependencias**
-- **Nombres expresivos**
-- **Validación en bordes del sistema**
+- **Nombres claros**
+- **Separación conceptual**
 
 ---
 
@@ -44,109 +40,87 @@ En .NET, SOLID se expresa de forma práctica mediante interfaces, servicios de a
 
 ```mermaid
 flowchart TD
-    Request[HTTP Request] --> Controller[Controller o Minimal API]
-    Controller --> Validator[Validación de entrada]
-    Validator --> Service[Servicio de aplicación]
-    Service --> Domain[Modelo de dominio]
-    Service --> Repository[Repositorio]
-    Repository --> Database[(SQL Server)]
-    Service --> Response[DTO de salida]
-
+    Caso[código o pseudocódigo con responsabilidades mezcladas]
+    Caso --> Problemas[Detectar problemas]
+    Problemas --> Separacion[Proponer separación]
+    Separacion --> Diagrama[Diagrama simple]
+    Separacion --> README[Explicación en README]
 ```
 
 ---
 
-## 5. Explicación detallada
+## 5. Actividad guiada
 
-### 5.1 Problema que resuelve el tema
+Analizar un ejemplo simple de código o pseudocódigo con malas responsabilidades y proponer una separación conceptual usando SOLID.
 
-En un entorno profesional, el valor de este tema aparece cuando el sistema necesita crecer sin perder control. El crecimiento puede ser técnico, como más tráfico, más módulos o más integraciones; o puede ser organizacional, como más personas modificando el código al mismo tiempo. Sin criterios de arquitectura, cada cambio aumenta el riesgo de romper funcionalidades existentes.
+Ejemplo de caso:
 
-### 5.2 Decisión arquitectónica principal
+```text
+Una función registra una orden, valida datos, calcula impuestos,
+guarda información, envía un correo y genera un mensaje para pantalla.
+```
 
-La decisión central de esta semana consiste en identificar qué parte del sistema debe permanecer simple y qué parte necesita una estructura más formal. Una solución profesional no es la que usa más herramientas, sino la que reduce incertidumbre, facilita mantenimiento y permite operar el sistema con seguridad.
+El estudiante debe identificar:
 
-### 5.3 Señales de una mala implementación
-
-- El código funciona, pero nadie puede explicar por qué está organizado de esa forma.
-- Las responsabilidades están mezcladas entre interfaz, lógica, datos y seguridad.
-- Los errores se ocultan o se manejan con respuestas genéricas.
-- No existe documentación para ejecutar, probar o revisar la solución.
-- La solución depende de pasos manuales que no están escritos.
-
-### 5.4 Buenas prácticas esperadas
-
-- Documentar las decisiones en el README.
-- Mantener nombres claros y consistentes.
-- Evitar secretos en código fuente.
-- Usar Git con commits pequeños y descriptivos.
-- Separar configuración por ambiente.
-- Probar al menos el flujo principal.
+- Qué responsabilidades están mezcladas.
+- Qué principio SOLID ayuda a explicar cada problema.
+- Cómo separar esas responsabilidades en componentes conceptuales.
+- Qué alternativa simple sería suficiente para un sistema pequeño.
 
 ---
 
-## 6. Práctica técnica sugerida
-
-Refactorizar un endpoint que crea órdenes separando Controller, DTO, Service, Repository y entidad de dominio. Usar SQL Server como persistencia, aunque al inicio puede simularse con una lista en memoria.
-
-### Evidencia mínima de práctica
+## 6. Evidencia mínima
 
 El estudiante debe incluir en su repositorio:
 
 ```text
 /semana-01
-├── README.md
-├── src/
-├── diagrams/
-└── evidencias/
+|-- README.md
+|-- diagrams/
+`-- evidencias/
 ```
 
-El README de la práctica debe explicar:
+El README debe explicar:
 
-- Qué problema se resolvió.
-- Cómo se diseñó la solución.
-- Qué decisiones se tomaron.
-- Cómo se ejecuta.
-- Qué se aprendió.
+- Problema analizado.
+- Responsabilidades detectadas.
+- Diagrama Mermaid de separación conceptual.
+- Principios SOLID aplicados.
+- Reflexión corta sobre qué se aprendió.
 
 ---
 
-## 7. Tarea semanal desde cero
-
-Crear desde cero un módulo de productos aplicando SOLID. Debe incluir API, servicio de aplicación, interfaz de repositorio, implementación en memoria o SQL Server, README con diagrama y explicación de cada principio aplicado.
-
-### Criterios de aceptación
+## 7. Criterios de aceptación
 
 - Repositorio en GitHub con historial de commits.
-- README técnico con diagrama Mermaid o imagen exportada.
-- Código o documento ejecutable/revisable según la naturaleza de la semana.
-- Evidencia de pruebas, ejecución, diseño o análisis.
-- Enlace compartido en Classroom mientras se habilita el sistema propio.
+- README claro y entendible para otro estudiante junior.
+- Diagrama Mermaid o imagen exportada.
+- No se exige una aplicación funcional.
+- La propuesta muestra responsabilidades separadas y justificadas.
 
 ---
 
 ## 8. Preguntas de repaso
 
-1. ¿Qué problema real resuelve el tema de esta semana?
-2. ¿Qué riesgo aparece si se aplica incorrectamente?
-3. ¿Qué alternativa más simple existe?
-4. ¿Qué indicador usaría para saber si la solución funciona bien?
-5. ¿Cómo explicaría esta decisión a un líder técnico o arquitecto?
+1. Qué señal indica que una clase o función tiene demasiadas responsabilidades?
+2. Cómo ayuda SOLID a reducir el costo de cambio?
+3. Cuándo una separación puede ser exagerada para un sistema pequeño?
+4. Qué diferencia hay entre código que funciona y código mantenible?
+5. Cómo explicarías tu propuesta a alguien que no conoce SOLID?
 
 ---
 
 ## 9. Recursos adicionales
 
-- https://learn.microsoft.com/aspnet/core/
-- https://learn.microsoft.com/ef/core/
-- https://learn.microsoft.com/dotnet/core/extensions/dependency-injection
+- https://en.wikipedia.org/wiki/SOLID
+- https://refactoring.guru/refactoring/smells
 
 ---
 
 ## 10. Checklist de cierre
 
 - [ ] Leí la teoría y entendí el mapa visual.
-- [ ] Realicé la práctica o análisis sugerido.
-- [ ] Documenté decisiones técnicas.
-- [ ] Subí el trabajo a GitHub.
-- [ ] Compartí el enlace en Classroom.
+- [ ] Analicé el caso propuesto.
+- [ ] Documente responsabilidades y decisiones.
+- [ ] Agregue un diagrama simple.
+- [ ] Subí la evidencia conceptual a GitHub.
